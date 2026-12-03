@@ -7,7 +7,7 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
 
   retries: process.env.CI ? 2 : 0,
-  workers: 1,
+  workers: process.env.CI ? 1 : undefined,
 
   reporter: [
     [
@@ -19,6 +19,7 @@ export default defineConfig({
   ],
 
   use: {
+    baseURL: 'https://todo-app.tallinn-learning.ee',
     ...devices['Desktop Chrome'],
     headless: !!process.env.CI,
     trace: 'on-first-retry',
